@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AUTOMATIQ | Administrace</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Sora:wght@600;700&display=swap">
+<style>
+:root{--bg:#030916;--card:#0a1730;--line:#19315c;--blue:#1f6bff;--cyan:#38e1ff;--text:#eef4ff;--mute:#a4b6d6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:32px}
+h3{font-size:1.15rem;margin-bottom:8px}
+p{color:var(--mute);max-width:60ch}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,100% - 40px);margin:auto}
+section{padding:80px 0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--blue);padding:8px}
+header{position:sticky;top:0;z-index:5;background:#030916ee;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.25rem;letter-spacing:.04em}.logo b{color:var(--cyan)}
+#menu{display:flex;gap:28px;list-style:none}#menu a:hover{color:var(--cyan)}
+#toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font:inherit}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 28px;background:var(--blue);color:#fff;font:600 1rem Manrope,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{background:#0d55df;transform:translateY(-2px);box-shadow:0 8px 28px #1f6bff66}
+.hero{padding:100px 0;background:radial-gradient(circle at 80% 20%,#1f6bff40,transparent 55%)}
+.hero h1{max-width:14ch}.hero p{margin:24px 0 32px;font-size:1.15rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s}
+.card:hover{border-color:var(--cyan)}
+.card svg{width:32px;height:32px;margin-bottom:18px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--blue);padding-top:18px}
+.steps li::before{content:counter(s);font:700 2.4rem Sora,sans-serif;color:var(--cyan)}
+.flow{list-style:none;display:flex;flex-direction:column;align-items:center}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;width:min(100%,320px);font-weight:600;animation:glow 8s infinite;animation-delay:calc(var(--i)*2s)}
+.flow li:not(:last-child){margin-bottom:44px;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:44px;background:linear-gradient(var(--line) 30%,var(--cyan),var(--line) 70%);background-size:2px 44px;animation:run 1s linear infinite}
+@keyframes run{to{background-position:0 44px}}
+@keyframes glow{0%,24%{border-color:var(--cyan);box-shadow:0 0 30px #38e1ff55}30%,100%{border-color:var(--line);box-shadow:none}}
+.note{margin-top:24px;font-size:.95rem}
+form{display:grid;gap:16px;max-width:600px}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit}
+[aria-invalid=true]{border-color:#ff7d8d}
+.err{color:#ff9baa;font-size:.9rem;font-weight:400}
+#demo{border:1px dashed #ffc857;border-radius:12px;padding:12px 16px;color:#ffd88a;margin-bottom:20px}
+#status{min-height:1.6em;color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.js .reveal.on{opacity:1;transform:none}
+@media(max-width:760px){
+.js #toggle{display:block}.js #menu{display:none;width:100%}.js #menu.open{display:grid}
+#menu{gap:0;flex-wrap:wrap}#menu a{display:block;padding:12px 0;margin-right:16px}
+section{padding:56px 0}}
+@media(min-width:900px){.flow{flex-direction:row;justify-content:space-between}.flow li{width:21%;min-height:100px;display:grid;place-items:center}.flow li:not(:last-child){margin:0}
+.flow li:not(:last-child)::after{left:100%;top:50%;width:36%;height:2px;background:var(--cyan);opacity:.6;animation:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+[hidden]{display:none!important}.f{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+</style>
+</head>
+<body>
+<main class="wrap" style="padding:32px 0;max-width:760px">
+<a class="logo" href="index.html">AUTOMATI<b>Q</b></a>
+<h1 style="font-size:2rem;margin:24px 0">Administrace poptávek</h1>
+<form id="login"><label>Heslo<input type="password" id="pass" autocomplete="current-password" required></label><button class="btn">Přihlásit se</button></form>
+<p id="status" role="status"></p>
+<div id="panel" hidden>
+<label>Filtr podle stavu<select id="filter" class="f"></select></label>
+<p id="count" style="margin:16px 0"></p>
+<div id="list" class="grid" style="grid-template-columns:1fr"></div>
+<button class="btn" id="reload" style="margin-top:20px">Obnovit</button>
+</div>
+</main>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyMWGtbTUXT-qjGky9duQ7gPRxY50Ok8OauKt9AKfKSmlWuDQfxFVhSeJ4gbCp9WD3h/exec"; // stejná adresa jako v index.html
+const $ = s => document.querySelector(s);
+let token = "", items = [], states = [];
+const say = t => $("#status").textContent = t;
+async function api(data) {
+  if (!API_URL) throw new Error("Administrace není připojená k backendu.");
+  const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...data, token }) });
+  const j = await r.json();
+  if (!j.ok) {
+    if (j.auth === false) { token = ""; items = []; $("#list").replaceChildren(); $("#panel").hidden = true; $("#login").hidden = false; }
+    throw new Error(j.error);
+  }
+  return j;
+}
+function add(parent, tag, content) {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  parent.append(el);
+  return el;
+}
+function options(sel, list, value) {
+  sel.replaceChildren();
+  list.forEach(x => add(sel, "option", x));
+  sel.value = value;
+}
+function render() {
+  const f = $("#filter").value;
+  const shown = items.filter(x => f === "Všechny" || x.state === f);
+  $("#count").textContent = `Celkem poptávek: ${items.length}, zobrazeno: ${shown.length}`;
+  $("#list").replaceChildren();
+  shown.forEach(x => {
+    const c = add($("#list"), "article", ""); c.className = "card";
+    add(c, "h3", x.name);
+    add(c, "p", `${x.email} ${x.company}`);
+    add(c, "p", `Přijato: ${new Date(x.date).toLocaleString("cs-CZ")}. Kategorie: ${x.category}. Upozornění: ${x.notify}.`);
+    add(c, "p", x.message).style.cssText = "white-space:pre-wrap;color:var(--text);margin:12px 0";
+    const sel = add(c, "select", ""); sel.className = "f"; sel.ariaLabel = "Stav poptávky";
+    options(sel, states, x.state);
+    sel.onchange = async () => {
+      sel.disabled = true;
+      try { await api({ action: "status", id: x.id, state: sel.value }); x.state = sel.value; say("Stav uložen."); render(); }
+      catch (e) { sel.value = x.state; sel.disabled = false; say(e.message); }
+    };
+    const d = add(c, "details", ""); add(d, "summary", "Návrh odpovědi (šablona)");
+    add(d, "p", x.draft).style.whiteSpace = "pre-wrap";
+  });
+}
+async function load() {
+  const j = await api({ action: "list" });
+  items = j.items; states = j.states;
+  options($("#filter"), ["Všechny", ...states], $("#filter").value || "Všechny");
+  $("#login").hidden = true; $("#panel").hidden = false; say(""); render();
+}
+$("#login").onsubmit = async e => {
+  e.preventDefault();
+  const b = e.target.querySelector("button"); b.disabled = true; say("Přihlašuji…");
+  try { token = (await api({ action: "login", password: $("#pass").value })).token; $("#pass").value = ""; await load(); }
+  catch (err) { say(err.message); }
+  b.disabled = false;
+};
+$("#filter").onchange = render;
+$("#reload").onclick = () => load().catch(e => say(e.message));
+</script>
+</body>
+</html>

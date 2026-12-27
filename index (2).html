@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTOMATIQ | AI automatizace pro malé firmy a řemeslníky</title>
+<meta name="description" content="Automatizuj chytře. AI automatizace e-mailů, poptávek a administrativy pro malé a střední firmy a řemeslníky.">
+<meta name="theme-color" content="#030916">
+<meta property="og:title" content="AUTOMATIQ – Automatizuj chytře.">
+<meta property="og:description" content="AI automatizace a chytré digitální nástroje pro podnikatele.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6bff'/><path d='M8 25 16 7l8 18M11 19h10' stroke='white' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Sora:wght@600;700&display=swap">
+<style>
+:root{--bg:#030916;--card:#0a1730;--line:#19315c;--blue:#1f6bff;--cyan:#38e1ff;--text:#eef4ff;--mute:#a4b6d6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:32px}
+h3{font-size:1.15rem;margin-bottom:8px}
+p{color:var(--mute);max-width:60ch}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,100% - 40px);margin:auto}
+section{padding:80px 0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--blue);padding:8px}
+header{position:sticky;top:0;z-index:5;background:#030916ee;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.25rem;letter-spacing:.04em}.logo b{color:var(--cyan)}
+#menu{display:flex;gap:28px;list-style:none}#menu a:hover{color:var(--cyan)}
+#toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font:inherit}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 28px;background:var(--blue);color:#fff;font:600 1rem Manrope,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{background:#0d55df;transform:translateY(-2px);box-shadow:0 8px 28px #1f6bff66}
+.hero{padding:100px 0;background:radial-gradient(circle at 80% 20%,#1f6bff40,transparent 55%)}
+.hero h1{max-width:14ch}.hero p{margin:24px 0 32px;font-size:1.15rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s}
+.card:hover{border-color:var(--cyan)}
+.card svg{width:32px;height:32px;margin-bottom:18px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--blue);padding-top:18px}
+.steps li::before{content:counter(s);font:700 2.4rem Sora,sans-serif;color:var(--cyan)}
+.flow{list-style:none;display:flex;flex-direction:column;align-items:center}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;width:min(100%,320px);font-weight:600;animation:glow 8s infinite;animation-delay:calc(var(--i)*2s)}
+.flow li:not(:last-child){margin-bottom:44px;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:44px;background:linear-gradient(var(--line) 30%,var(--cyan),var(--line) 70%);background-size:2px 44px;animation:run 1s linear infinite}
+@keyframes run{to{background-position:0 44px}}
+@keyframes glow{0%,24%{border-color:var(--cyan);box-shadow:0 0 30px #38e1ff55}30%,100%{border-color:var(--line);box-shadow:none}}
+.note{margin-top:24px;font-size:.95rem}
+form{display:grid;gap:16px;max-width:600px}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit}
+[aria-invalid=true]{border-color:#ff7d8d}
+.err{color:#ff9baa;font-size:.9rem;font-weight:400}
+#demo{border:1px dashed #ffc857;border-radius:12px;padding:12px 16px;color:#ffd88a;margin-bottom:20px}
+#status{min-height:1.6em;color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.js .reveal.on{opacity:1;transform:none}
+@media(max-width:760px){
+.js #toggle{display:block}.js #menu{display:none;width:100%}.js #menu.open{display:grid}
+#menu{gap:0;flex-wrap:wrap}#menu a{display:block;padding:12px 0;margin-right:16px}
+section{padding:56px 0}}
+@media(min-width:900px){.flow{flex-direction:row;justify-content:space-between}.flow li{width:21%;min-height:100px;display:grid;place-items:center}.flow li:not(:last-child){margin:0}
+.flow li:not(:last-child)::after{left:100%;top:50%;width:36%;height:2px;background:var(--cyan);opacity:.6;animation:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header>
+<nav class="wrap" aria-label="Hlavní menu">
+<a class="logo" href="#obsah">AUTOMATI<b>Q</b></a>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu">
+<li><a href="#sluzby">Služby</a></li>
+<li><a href="#postup">Jak to funguje</a></li>
+<li><a href="#ukazka">Ukázka</a></li>
+<li><a href="#proc">Proč my</a></li>
+<li><a href="#kontakt">Kontakt</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="obsah">
+<section class="hero">
+<div class="wrap">
+<h1>Automatizuj chytře. Pracuj efektivněji.</h1>
+<p>Pomáháme objevovat možnosti AI a automatizace, které šetří čas a zjednodušují každodenní práci.</p>
+<a class="btn" href="#sluzby">Prozkoumat možnosti</a>
+</div>
+</section>
+
+<section id="sluzby"><div class="wrap reveal">
+<h2>Služby</h2>
+<div class="grid">
+<article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><h3>Automatizace e-mailů</h3><p>Třídění zpráv, připravené odpovědi a připomínky, aby nic nezapadlo.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2M5 5h14l3 7v7H2v-7z"/></svg><h3>Automatizace zákaznických poptávek</h3><p>Poptávky z formuláře se uloží na jedno místo a hned o nich víte.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v5h5M9 13h6M9 17h6"/></svg><h3>Automatizace administrativy</h3><p>Méně ručního přepisování údajů mezi tabulkami a dokumenty.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2"/></svg><h3>AI asistenti a chytré nástroje</h3><p>Pomocníci pro návrhy textů, shrnutí a hledání informací.</p></article>
+</div>
+</div></section>
+
+<section id="postup"><div class="wrap reveal">
+<h2>Jak to funguje</h2>
+<ol class="grid steps">
+<li><h3>Poznáme proces</h3><p>Projdeme, co dnes děláte ručně a co vás zdržuje.</p></li>
+<li><h3>Navrhneme automatizaci</h3><p>Připravíme srozumitelný návrh s vhodnými nástroji.</p></li>
+<li><h3>Otestujeme řešení</h3><p>Vše vyzkoušíme na zkušebních datech a upravíme.</p></li>
+</ol>
+</div></section>
+
+<section id="ukazka"><div class="wrap reveal">
+<h2>Ukázka automatizace</h2>
+<ol class="flow">
+<li style="--i:0">Zákaznický formulář</li>
+<li style="--i:1">Automatické zpracování</li>
+<li style="--i:2">Google Sheets</li>
+<li style="--i:3">E-mailové upozornění</li>
+</ol>
+<p class="note">Ilustrační schéma možného řešení, nejde o záznam skutečné zakázky.</p>
+</div></section>
+
+<section id="proc"><div class="wrap reveal">
+<h2>Proč AUTOMATIQ</h2>
+<div class="grid">
+<div class="card"><h3>Moderní technologie</h3><p>Využíváme současné AI a automatizační nástroje.</p></div>
+<div class="card"><h3>Úspora času</h3><p>Cílem je omezit opakovanou práci, abyste se mohli věnovat zakázkám.</p></div>
+<div class="card"><h3>Jednoduchá řešení</h3><p>Navrhujeme nástroje, které se dají snadno používat.</p></div>
+<div class="card"><h3>Individuální přístup</h3><p>Vycházíme z toho, jak pracujete právě vy.</p></div>
+</div>
+<p class="note">AUTOMATIQ je začínající projekt. Tento web slouží jako prezentační portfolio.</p>
+</div></section>
+
+<section id="kontakt"><div class="wrap reveal">
+<h2>Kontakt</h2>
+<p id="demo"><strong>Demo verze:</strong> zadávejte jen smyšlené údaje. <span id="off">Formulář zatím není připojený, nic se neodesílá.</span></p>
+<form id="form" novalidate>
+<label>Jméno<input name="jmeno" autocomplete="name" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Název firmy (nepovinné)<input name="firma" autocomplete="organization"></label>
+<label>Zpráva<textarea name="zprava" rows="5" required></textarea></label>
+<input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999em">
+<button class="btn" type="submit">Odeslat</button>
+<p id="status" role="status"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> AUTOMATIQ. Automatizuj chytře.</div></footer>
+
+<script>
+// SEM vložte adresu webové aplikace z Apps Script (končí /exec)
+const API_URL = "https://script.google.com/macros/s/AKfycbyMWGtbTUXT-qjGky9duQ7gPRxY50Ok8OauKt9AKfKSmlWuDQfxFVhSeJ4gbCp9WD3h/exec";
+
+document.documentElement.classList.add("js");
+const $ = s => document.querySelector(s);
+$("#year").textContent = new Date().getFullYear();
+if (API_URL) $("#off").hidden = true;
+const opened = Date.now();
+let requestId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+for (const [n, m] of [["jmeno", 80], ["email", 120], ["firma", 120], ["zprava", 2000]]) document.querySelector(`[name=${n}]`).maxLength = m;
+
+const toggle = $("#toggle"), menu = $("#menu");
+const setMenu = open => { menu.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open); };
+toggle.onclick = () => setMenu(!menu.classList.contains("open"));
+menu.onclick = e => { if (e.target.closest("a")) setMenu(false); };
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); }
+  }));
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach(el => el.classList.add("on"));
+
+const form = $("#form"), status = $("#status");
+function check(field) {
+  const v = field.value.trim();
+  let msg = "";
+  if (field.required && !v) msg = "Vyplňte prosím toto pole.";
+  else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Zadejte platný e-mail, např. jan@firma.cz.";
+  field.parentElement.querySelector(".err")?.remove();
+  field.setAttribute("aria-invalid", !!msg);
+  if (msg) field.insertAdjacentHTML("afterend", '<span class="err">' + msg + "</span>");
+  return !msg;
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll("[required],[name=firma]")].filter(f => !check(f));
+  if (bad.length) { status.textContent = "Zkontrolujte označená pole."; bad[0].focus(); return; }
+  if (!API_URL) { status.textContent = "Formulář není připojený. Zpráva NEBYLA odeslána."; return; }
+  const button = form.querySelector("button");
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = "Odesílám…";
+  try {
+    // text/plain: Apps Script neumí CORS preflight
+    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), action: "submit", elapsed: Date.now() - opened, requestId }) });
+    const data = await r.json();
+    if (data.ok) {
+      form.reset();
+      requestId += "x";
+      status.textContent = "Poptávka byla přijata. Číslo: " + data.ref;
+    } else status.textContent = data.error || "Odeslání se nepodařilo.";
+  } catch {
+    status.textContent = "Přijetí se nepodařilo ověřit. Zkuste odeslat znovu, stejná poptávka se neuloží dvakrát.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
